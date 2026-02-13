@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patrick Mahomes - Advanced Performance Metrics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --chiefs-red: #E31837;
+            --chiefs-gold: #FFB612;
+            --dark-bg: #0a0a0a;
+            --darker-bg: #050505;
+            --card-bg: #141414;
+            --light-text: #f5f5f5;
+            --accent-red: #ff0033;
+            --accent-gold: #ffd700;
+            --accent-cyan: #00d9ff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--darker-bg);
+            color: var(--light-text);
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Animated gradient background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(227, 24, 55, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(255, 182, 18, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(0, 217, 255, 0.05) 0%, transparent 60%);
+            animation: gradientShift 15s ease infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(100px, 15vw, 200px);
+            font-weight: 900;
+            line-height: 0.9;
+            background: linear-gradient(135deg, var(--chiefs-red) 0%, var(--chiefs-gold) 50%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -8px;
+            animation: glow 4s ease-in-out infinite;
+            margin-bottom: -10px;
+        }
+        
+        @keyframes glow {
+            0%, 100% { filter: brightness(1) drop-shadow(0 0 30px rgba(227, 24, 55, 0.4)); }
+            50% { filter: brightness(1.3) drop-shadow(0 0 50px rgba(227, 24, 55, 0.7)); }
+        }
+        
+        .hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(40px, 7vw, 80px);
+            font-weight: 900;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            animation: slideInDown 0.8s ease-out;
+        }
+        
+        .hero-subtitle {
+            font-family: 'Space Mono', monospace;
+            font-size: clamp(14px, 2.5vw, 20px);
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin-bottom: 40px;
+            animation: slideInDown 0.8s ease-out 0.2s backwards;
+        }
+        
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .intro-text {
+            max-width: 900px;
+            margin: 0 auto 80px;
+            font-size: 19px;
+            line-height: 1.7;
+            color: rgba(245, 245, 245, 0.85);
+            animation: fadeIn 1s ease-out 0.4s backwards;
+            font-weight: 300;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .section-header {
+            text-align: center;
+            margin: 100px 0 60px;
+        }
+        
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(36px, 6vw, 72px);
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--chiefs-red) 0%, var(--chiefs-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-subtitle {
+            font-family: 'Space Mono', monospace;
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 80px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(20, 20, 20, 0.6) 100%);
+            border: 1px solid rgba(227, 24, 55, 0.2);
+            border-radius: 2px;
+            padding: 40px 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: slideInUp 0.6s ease-out backwards;
+        }
+        
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; }
+        .stat-card:nth-child(5) { animation-delay: 0.5s; }
+        .stat-card:nth-child(6) { animation-delay: 0.6s; }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--chiefs-red) 0%, var(--chiefs-gold) 50%, var(--accent-cyan) 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -150px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.1) 0%, transparent 70%);
+            transform: translateY(-50%);
+            transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+        
+        .stat-card:hover::after {
+            right: -100px;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(0, 217, 255, 0.4);
+            box-shadow: 0 20px 60px rgba(0, 217, 255, 0.2);
+        }
+        
+        .stat-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(52px, 7vw, 76px);
+            font-weight: 900;
+            line-height: 1;
+            color: var(--light-text);
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 2px;
+        }
+        
+        .stat-description {
+            font-size: 15px;
+            line-height: 1.6;
+            color: rgba(245, 245, 245, 0.7);
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+        }
+        
+        .stat-highlight {
+            color: var(--chiefs-gold);
+            font-weight: 600;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .comparison-card {
+            background: linear-gradient(135deg, rgba(227, 24, 55, 0.05) 0%, rgba(20, 20, 20, 0.8) 100%);
+            border: 1px solid rgba(227, 24, 55, 0.3);
+            padding: 40px 35px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .comparison-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--chiefs-red) 0%, var(--chiefs-gold) 100%);
+        }
+        
+        .comparison-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin-bottom: 25px;
+        }
+        
+        .comparison-values {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .mahomes-stat {
+            text-align: left;
+        }
+        
+        .others-stat {
+            text-align: right;
+        }
+        
+        .comparison-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        
+        .mahomes-stat .comparison-number {
+            color: var(--chiefs-gold);
+        }
+        
+        .others-stat .comparison-number {
+            color: rgba(245, 245, 245, 0.4);
+        }
+        
+        .comparison-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(245, 245, 245, 0.6);
+        }
+        
+        .vs-divider {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--chiefs-red);
+            margin: 0 20px;
+        }
+        
+        .comparison-description {
+            font-size: 14px;
+            line-height: 1.5;
+            color: rgba(245, 245, 245, 0.7);
+            padding-top: 20px;
+            border-top: 1px solid rgba(227, 24, 55, 0.2);
+        }
+        
+        .metric-showcase {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.05) 0%, rgba(20, 20, 20, 0.9) 100%);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            padding: 60px 40px;
+            margin: 80px 0;
+            text-align: center;
+        }
+        
+        .metric-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(80px, 15vw, 140px);
+            line-height: 1;
+            background: linear-gradient(135deg, var(--chiefs-red) 0%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+        
+        .metric-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 16px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin-bottom: 15px;
+        }
+        
+        .metric-description {
+            font-size: 18px;
+            line-height: 1.6;
+            color: rgba(245, 245, 245, 0.8);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .data-viz {
+            margin: 80px 0;
+        }
+        
+        .viz-bar {
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .viz-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            color: rgba(245, 245, 245, 0.8);
+        }
+        
+        .viz-bar-container {
+            background: rgba(20, 20, 20, 0.5);
+            height: 50px;
+            border: 1px solid rgba(227, 24, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .viz-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--chiefs-red) 0%, var(--chiefs-gold) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            transition: width 2s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        
+        .viz-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.1) 100%);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .viz-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 24px;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 80px 20px 60px;
+            margin-top: 120px;
+            border-top: 1px solid rgba(227, 24, 55, 0.2);
+        }
+        
+        .footer-text {
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: rgba(245, 245, 245, 0.5);
+            text-transform: uppercase;
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-values {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .vs-divider {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="hero-number">15</div>
+            <h1 class="hero-title">Patrick Mahomes</h1>
+            <p class="hero-subtitle">Career Performance Metrics</p>
+            <p class="intro-text">
+                True elite status isn't measured by wins alone—it's proven in the margins. Over the course of his entire career,
+                Patrick Mahomes has consistently performed at an unprecedented level when the pocket collapses, when the game 
+                is on the line, and when defenses scheme to eliminate every option. These career statistics prove why he 
+                separates himself from every quarterback in modern NFL history.
+            </p>
+        </header>
+        
+        <section class="section-header">
+            <h2 class="section-title">Under Pressure</h2>
+            <p class="section-subtitle">Performance When It Matters Most</p>
+        </section>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Completion % Under Pressure (Career)</div>
+                <div class="stat-value">46.8%</div>
+                <div class="stat-description">
+                    Career completion rate when facing defensive pressure, with <span class="stat-highlight">90.7 grade under pressure</span> 
+                    over recent 4-week stretches (1st in NFL). Despite being sacked 32+ times in 2024 alone, maintains elite production.
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Career Throws Outside Pocket</div>
+                <div class="stat-value">500+</div>
+                <div class="stat-description">
+                    Most pass attempts outside the pocket among active QBs. In 2021 alone, posted <span class="stat-highlight">13 TDs and 0 INTs</span> 
+                    on those throws—one of only two QBs with 65+ attempts and zero interceptions outside pocket.
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Aggressive Throw Decision-Making</div>
+                <div class="stat-value">11%</div>
+                <div class="stat-description">
+                    Career-low aggressive throw rate in his MVP 2018 season (1 yard or less separation). 
+                    <span class="stat-highlight">Elite decision-making</span> avoiding tight windows while averaging 9.1 intended air yards per attempt.
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">EPA Per Play (Low Win Probability)</div>
+                <div class="stat-value">0.342</div>
+                <div class="stat-description">
+                    Career EPA per play when facing 10-25% win probability—<span class="stat-highlight">plays BETTER with his back to the wall</span>. 
+                    Top 10 QBs since 1999 average far lower EPA in these situations.
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Career Crunch Time EPA</div>
+                <div class="stat-value">0.391</div>
+                <div class="stat-description">
+                    Career EPA per play in final 5 minutes of 4th quarter and OT—<span class="stat-highlight">plays his absolute best under maximum pressure</span>. 
+                    Next best among 250+ plays since 1999: Derek Carr at 0.240.
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Blitz Performance (Career)</div>
+                <div class="stat-value">ELITE</div>
+                <div class="stat-description">
+                    In 2021, only QB without an interception vs. blitz (65+ attempts). Career-long, <span class="stat-highlight">defenses blitz him least in the league</span>
+                    because he punishes aggressive schemes with precision passing.
+                </div>
+            </div>
+        </div>
+        
+        <div class="metric-showcase">
+            <div class="metric-number">58%</div>
+            <div class="metric-label">Career Win Rate Trailing in 4th Quarter</div>
+            <div class="metric-description">
+                Patrick Mahomes is the ONLY quarterback with a winning record when entering the fourth quarter trailing (minimum 10 starts). 
+                Over his entire career, he's mastered the art of the comeback better than any QB in NFL history.
+            </div>
+        </div>
+        
+        <section class="section-header">
+            <h2 class="section-title">Comeback King</h2>
+            <p class="section-subtitle">Clutch Performance Statistics</p>
+        </section>
+        
+        <div class="comparison-grid">
+            <div class="comparison-card">
+                <div class="comparison-title">Career Record Trailing by 10+ Points</div>
+                <div class="comparison-values">
+                    <div class="mahomes-stat">
+                        <div class="comparison-number">19-14</div>
+                        <div class="comparison-label">Mahomes (57.6%)</div>
+                    </div>
+                    <div class="vs-divider">VS</div>
+                    <div class="others-stat">
+                        <div class="comparison-number">5-6</div>
+                        <div class="comparison-label">Tim Tebow (2nd Best)</div>
+                    </div>
+                </div>
+                <div class="comparison-description">
+                    Mahomes is the <strong>only QB in NFL history</strong> with a winning record when trailing by double digits 
+                    (minimum 20 games). Tom Brady was 39-65 (37.5%), Russell Wilson 16-37 (30.2%), and Joe Montana 15-23 (39.5%).
+                </div>
+            </div>
+            
+            <div class="comparison-card">
+                <div class="comparison-title">Playoff Comebacks (10+ Points Career)</div>
+                <div class="comparison-values">
+                    <div class="mahomes-stat">
+                        <div class="comparison-number">5-2</div>
+                        <div class="comparison-label">Mahomes (71.4%)</div>
+                    </div>
+                    <div class="vs-divider">VS</div>
+                    <div class="others-stat">
+                        <div class="comparison-number">8-55</div>
+                        <div class="comparison-label">Rest of NFL (Since 2018)</div>
+                    </div>
+                </div>
+                <div class="comparison-description">
+                    In the playoffs, Mahomes has overcome 10+ point deficits at a <strong>71.4% rate</strong>—unprecedented in NFL history. 
+                    He's 3-1 in Super Bowls when trailing by 10+ (rest of NFL is 4-48 all-time in this situation).
+                </div>
+            </div>
+            
+            <div class="comparison-card">
+                <div class="comparison-title">Game-Winning Drives (Career Playoffs)</div>
+                <div class="comparison-values">
+                    <div class="mahomes-stat">
+                        <div class="comparison-number">15/21</div>
+                        <div class="comparison-label">Mahomes Success Rate (71%)</div>
+                    </div>
+                    <div class="vs-divider">VS</div>
+                    <div class="others-stat">
+                        <div class="comparison-number">53%</div>
+                        <div class="comparison-label">Brady/Rodgers (Tied 2nd)</div>
+                    </div>
+                </div>
+                <div class="comparison-description">
+                    On potential game-tying or go-ahead drives in the 4th quarter/OT of playoff games throughout his career, 
+                    Mahomes has converted 15 of 21 opportunities (71%)—the best rate of any QB since 2000.
+                </div>
+            </div>
+            
+            <div class="comparison-card">
+                <div class="comparison-title">Crunch Time Perfection</div>
+                <div class="comparison-values">
+                    <div class="mahomes-stat">
+                        <div class="comparison-number">7-0</div>
+                        <div class="comparison-label">Mahomes (100%)</div>
+                    </div>
+                    <div class="vs-divider">VS</div>
+                    <div class="others-stat">
+                        <div class="comparison-number">5-11</div>
+                        <div class="comparison-label">Tom Brady (46%)</div>
+                    </div>
+                </div>
+                <div class="comparison-description">
+                    Mahomes is 7-for-7 (100%) converting playoff drives with under 1 minute left while trailing by 7 or fewer points. 
+                    He's the only perfect player since 2001. League average: 40%.
+                </div>
+            </div>
+        </div>
+        
+        <section class="section-header">
+            <h2 class="section-title">Technical Mastery</h2>
+            <p class="section-subtitle">Precision & Execution Metrics</p>
+        </section>
+        
+        <div class="data-viz">
+            <div class="viz-bar">
+                <div class="viz-label">3rd Down Conversion Rate (3rd & 6+) vs. League Average</div>
+                <div class="viz-bar-container">
+                    <div class="viz-bar-fill" style="width: 85%;" data-width="85">
+                        <span class="viz-value">Elite Level</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="viz-bar">
+                <div class="viz-label">EPA Added on 3rd Down vs. Next Best QB</div>
+                <div class="viz-bar-container">
+                    <div class="viz-bar-fill" style="width: 90%;" data-width="90">
+                        <span class="viz-value">+100 Points (500 snaps)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="viz-bar">
+                <div class="viz-label">Release Point Versatility (Field Coverage)</div>
+                <div class="viz-bar-container">
+                    <div class="viz-bar-fill" style="width: 95%;" data-width="95">
+                        <span class="viz-value">Entire Field</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="viz-bar">
+                <div class="viz-label">Platform Adjustment Ability</div>
+                <div class="viz-bar-container">
+                    <div class="viz-bar-fill" style="width: 100%;" data-width="100">
+                        <span class="viz-value">Any Angle</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Career vs. Blitz Efficiency</div>
+                <div class="stat-value">ELITE</div>
+                <div class="stat-description">
+                    Consistently punishes blitz throughout career. In 2021 alone, posted <span class="stat-highlight">0 INT on 65+ blitz attempts</span>. 
+                    Defenses learned to blitz him at the lowest rate in the NFL.
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Career Outside Pocket Excellence</div>
+                <div class="stat-value">0 INT</div>
+                <div class="stat-description">
+                    One of only two QBs in NFL history with <span class="stat-highlight">65+ pass attempts outside pocket and 0 INTs in a season</span> (2021, with Lamar Jackson). 
+                    Tied for league-high 13 TD passes outside pocket that year.
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Career Performance Trailing 10+</div>
+                <div class="stat-value">100.1</div>
+                <div class="stat-description">
+                    Career passer rating of 100.1 when trailing by 10+ points, with 321 passing yards per game average. 
+                    <span class="stat-highlight">Performs better under extreme pressure</span> than most QBs in normal situations.
+                </div>
+            </div>
+        </div>
+        
+        <div class="metric-showcase">
+            <div class="metric-number">19-14</div>
+            <div class="metric-label">Career Record Down 10+ Points</div>
+            <div class="metric-description">
+                Mahomes has won 57.6% of games when trailing by double digits in his career—a win percentage that's better than 
+                Tom Brady's career 75% overall win rate in those situations (37.5%). It's a record that has never been seen in 
+                NFL history and likely never will be matched.
+            </div>
+        </div>
+        
+        <footer>
+            <p class="footer-text">Patrick Mahomes II • Kansas City Chiefs • #15</p>
+            <p class="footer-text" style="margin-top: 15px; opacity: 0.5;">Elite isn't a title. It's measured in pressure.</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Animate bars on scroll
+        const observerOptions = {
+            threshold: 0.3,
+            rootMargin: '0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const fill = entry.target.querySelector('.viz-bar-fill');
+                    if (fill && fill.dataset.width) {
+                        setTimeout(() => {
+                            fill.style.width = fill.dataset.width + '%';
+                        }, 100);
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.viz-bar').forEach(el => {
+            const fill = el.querySelector('.viz-bar-fill');
+            fill.style.width = '0%';
+            observer.observe(el);
+        });
+        
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroNumber = document.querySelector('.hero-number');
+            if (heroNumber) {
+                heroNumber.style.transform = `translateY(${scrolled * 0.3}px)`;
+                heroNumber.style.opacity = Math.max(0.3, 1 - (scrolled / 600));
+            }
+        });
+        
+        // Animate stat cards on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.stat-card, .comparison-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
